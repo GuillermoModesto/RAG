@@ -51,3 +51,9 @@ class StudentSearchResultsAndAnswer(BaseModel):
     """Output of answer_dataset: results with answers + k."""
     search_results: list[MinimalAnswer]
     k: int
+
+
+class Chunk(BaseModel):
+    """A piece of a file: its location and its exact text."""
+    source: MinimalSource
+    text: str
