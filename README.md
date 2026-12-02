@@ -59,11 +59,16 @@ TODO
 A running record of progress, newest first. *(Working aid; trim before final
 submission if desired.)*
 
-### Phase 2 — chunking *(next)*
+### Phase 2 — chunking *(in progress)*
 
 - Split every file into chunks of at most `max_chunk_size` characters, with two
   strategies (Python code, Markdown/text), each chunk keeping its exact location
   in the original file.
+- **Done — `Chunk` model** (`source: MinimalSource` + `text`), with the golden
+  rule `chunk.text == content[first:last]`.
+- **In progress — `src/chunking.py` packer.** Strategies only propose natural
+  split points; a shared `pack_spans` cuts over-long spans at line ends and
+  merges small consecutive ones, never exceeding `max_size`.
 
 ### Phase 1 — data models and I/O *(done)*
 
@@ -85,12 +90,12 @@ submission if desired.)*
     reference sources are themselves locations. Text is recovered with
     `file.read()[first:last]` when needed.
 - **Done — `src/loaders.py`.** A custom `InputError`, a shared `_read_json`
-  (missing/unreadable file, invalid JSON) and two loaders validated with
+  (missing/unreadable file, non-UTF-8 bytes, invalid JSON) and two loaders validated with
   pydantic: `load_dataset` (questions, for `search_dataset` and `evaluate`) and
   `load_search_results` (the output of `search_dataset`, which is the input of
   `answer_dataset`). Verified: a valid dataset loads (100 docs questions); a
-  missing file and malformed JSON each produce a clear message with no
-  traceback.
+  missing file, a directory, binary garbage and malformed JSON each produce a
+  clear message with no traceback.
 - **Done — `src/writer.py`.** `save_model` writes any pydantic model as
   indented JSON (`model_dump_json`), creating the output directory if needed.
   One function serves both output files because both models are `BaseModel`s.
@@ -104,8 +109,10 @@ submission if desired.)*
 
 - `uv` project (`pyproject.toml` with pydantic, fire, tqdm, numpy; dev: flake8,
   mypy, pytest), `Makefile` (install / run / debug / lint / lint-strict / clean /
-  fclean), `.gitignore` (excludes `data/raw`, `data/processed`, `data/output`,
-  model weights, the moulinette binary), `.flake8`, `.python-version`.
+  fclean), `.gitignore`, `.flake8`, `.python-version`.
+- `.gitignore` excludes the corpus (`data/raw`), generated data
+  (`data/processed`, `data/output`), private datasets, model weights and the
+  moulinette binary.
 - Layout required by the subject: `src/`, `data/raw/`, `data/processed/`,
   `data/datasets/{UnansweredQuestions,AnsweredQuestions}/`, `data/output/`.
 - Smoke test: a one-command Python Fire CLI (`hello`) confirmed that `uv`, the

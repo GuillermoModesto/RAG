@@ -1,64 +1,49 @@
-# Large / generated data (must NOT be committed; generated during review)
-data/raw/
-data/processed/
-data/output/
+# --- Data ---------------------------------------------------------------
+# Not committed: the vLLM corpus (provided separately) and generated data.
+/data/raw/
+/data/processed/
+/data/output/
+# Corrector-only datasets: must not be shipped.
+/data/datasets/private/
+datasets_private.zip
 
-# Model weights and HF caches (can be gigabytes)
-*.bin
-*.safetensors
-*.gguf
+# Correction tooling and its results (kept locally to test, never committed)
+/moulinette
+/moulinette-ubuntu
+/moulinette-fedora
+/exams/
+/evaluations/
 
-# Python artifacts
+# Model weights
+/*.bin
+/*.safetensors
+/*.gguf
+
+# --- Python artifacts -------------------------------------------------------
 __pycache__/
 *.py[cod]
 *$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
+/build/
+/dist/
 *.egg-info/
-.installed.cfg
-*.egg
 
 # Virtual environments
-.venv/
-venv/
-env/
-ENV/
-.conda/
+/.venv/
+/venv/
 
 # Type checker / linter / test caches
 .mypy_cache/
-.dmypy.json
-dmypy.json
 .pytest_cache/
 .ruff_cache/
 .coverage
-.coverage.*
 htmlcov/
-.tox/
 
-# VS Code
+# Editors / OS
 .vscode/
-*.code-workspace
-
-# OS / editor junk
 .DS_Store
 Thumbs.db
 *.swp
 *~
 
-# Evaluation binary (external, never commit)
-moulinette/README.md
-moulinette/moulinette-fedora
-moulinette/moulinette-ubuntu
+# NOTE: data/datasets/{UnansweredQuestions,AnsweredQuestions}/ and uv.lock ARE
+# committed.
