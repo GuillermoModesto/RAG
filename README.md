@@ -109,7 +109,9 @@ submission if desired.)*
 
 - `uv` project (`pyproject.toml` with pydantic, fire, tqdm, numpy; dev: flake8,
   mypy, pytest), `Makefile` (install / run / debug / lint / lint-strict / clean /
-  fclean), `.gitignore`, `.flake8`, `.python-version`.
+  fclean; `lint` runs `flake8 .` and `mypy .` with the required flags),
+  `.gitignore`, `.flake8` (default flake8 rules, 79 columns; excludes `.venv`
+  and `data/`), `.python-version`.
 - `.gitignore` excludes the corpus (`data/raw`), generated data
   (`data/processed`, `data/output`), private datasets, model weights and the
   moulinette binary.

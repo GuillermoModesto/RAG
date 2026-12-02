@@ -1,4 +1,4 @@
-"""Loading and validation of the JSON files the CLI reads."""
+"""Read and validate the JSON inputs of the pipeline."""
 
 import json
 from pathlib import Path
@@ -10,7 +10,7 @@ from .models import RagDataset, StudentSearchResults
 
 
 class InputError(Exception):
-    """Raised when an input file is missing, unreadable, invalid JSON or invalid data."""
+    """An input file is missing, unreadable or malformed."""
 
 
 def _read_json(path: Path) -> Any:
@@ -30,17 +30,15 @@ def _read_json(path: Path) -> Any:
 
 def load_dataset(path: Path) -> RagDataset:
     """Load a questions dataset (answered or unanswered)."""
-    raw = _read_json(path)
     try:
-        return RagDataset.model_validate(raw)
+        return RagDataset.model_validate(_read_json(path))
     except ValidationError as e:
-        raise InputError(f"Invalid dataset structure in {path}: {e}")
+        raise InputError(f"{path} is not a valid questions dataset:\n{e}")
 
 
 def load_search_results(path: Path) -> StudentSearchResults:
-    """Load a StudentSearchResults file (the output of search_dataset)."""
-    raw = _read_json(path)
+    """Load the output of search_dataset (the input of answer_dataset)."""
     try:
-        return StudentSearchResults.model_validate(raw)
+        return StudentSearchResults.model_validate(_read_json(path))
     except ValidationError as e:
-        raise InputError(f"Invalid search results structure in {path}: {e}")
+        raise InputError(f"{path} is not a valid search results file:\n{e}")

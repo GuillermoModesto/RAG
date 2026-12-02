@@ -27,16 +27,17 @@ debug:
 	uv run python -m pdb -m $(PKG) $(ARGS)
 
 # ---- Quality --------------------------------------------------------------
-# Exclusions come from .flake8 and from [tool.mypy] in pyproject.toml.
+# The subject requires `flake8 .` and `mypy .`; exclusions (.venv, data/...)
+# come from .flake8 and from [tool.mypy] in pyproject.toml.
 lint:
 	@fail=0; \
-	uv run flake8 src || fail=1; \
+	uv run flake8 . || fail=1; \
 	uv run mypy . $(MYPY_FLAGS) || fail=1; \
 	exit $$fail
 
 lint-strict:
 	@fail=0; \
-	uv run flake8 src || fail=1; \
+	uv run flake8 . || fail=1; \
 	uv run mypy . --strict || fail=1; \
 	exit $$fail
 
