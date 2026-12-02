@@ -14,18 +14,18 @@ class InputError(Exception):
 
 
 def _read_json(path: Path) -> Any:
-    """Read a file and parse it as JSON, raising InputError on any failure."""
+    """Read a UTF-8 JSON file, turning every failure into an InputError."""
     try:
         with open(path, encoding="utf-8") as f:
-            raw_text = f.read()
+            return json.load(f)
     except FileNotFoundError:
         raise InputError(f"File not found: {path}")
-    except OSError as e:
-        raise InputError(f"Could not read {path}: {e}")
-    try:
-        return json.loads(raw_text)
+    except UnicodeDecodeError:
+        raise InputError(f"{path} is not a UTF-8 text file")
     except json.JSONDecodeError as e:
         raise InputError(f"Invalid JSON in {path}: {e}")
+    except OSError as e:
+        raise InputError(f"Could not read {path}: {e}")
 
 
 def load_dataset(path: Path) -> RagDataset:
